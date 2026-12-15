@@ -20,6 +20,7 @@ export default class Product {
       ?? product.image
       ?? product.imageUrl
       ?? product.image_url
+      ?? product.img_url
       ?? product.thumbnail
       ?? product.thumbnailUrl
       ?? images[0]
