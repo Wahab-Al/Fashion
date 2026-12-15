@@ -59,6 +59,14 @@ export default function NavBar() {
         }
     }
 
+    const submitSearch = (event) => {
+        event.preventDefault()
+        const query = searchTerm.trim()
+        if (!query) return
+        setFilteredProducts([])
+        navigate(`/search?q=${encodeURIComponent(query)}`)
+    }
+
     return (
         <>
             <div className='top-header'>
@@ -105,7 +113,7 @@ export default function NavBar() {
                     </Link>
 
                     <div className="search-container position-relative">
-                        <form className="d-flex mt-1 search-form" role="search" onSubmit={(e) => e.preventDefault()}>
+                        <form className="d-flex mt-1 search-form" role="search" onSubmit={submitSearch}>
                             <input
                                 type="text"
                                 className="form-control search-inp border-0 bg-transparent"
@@ -113,7 +121,9 @@ export default function NavBar() {
                                 value={searchTerm}
                                 onChange={handleSearch}
                             />
-                            <img className='searchIcon p-1 rounded' src={searchIcon} alt="Search" width={25} height={25}/>
+                            <button className="search-submit p-0 border-0 bg-transparent" type="submit" aria-label="Search products">
+                                <img className='searchIcon p-1 rounded' src={searchIcon} alt="" width={25} height={25}/>
+                            </button>
                         </form>
 
                         {filteredProducts.length > 0 && (

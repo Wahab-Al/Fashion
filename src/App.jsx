@@ -30,6 +30,7 @@ const About = lazy(() => import('./pages/about/About'));
 const Item = lazy(() => import('./pages/item/Item'));
 const Cart = lazy(() => import('./pages/cart/Cart'));
 const NotFound = lazy(() => import('./pages/not_found_page/NotFound'))
+const SearchResults = lazy(() => import('./pages/search/SearchResults'))
 
 
 function App() {
@@ -68,6 +69,7 @@ function App() {
           <Route path='/contact' element={<Contact />} />
           <Route path='/about' element={<About />} />
           <Route path='/item/:slug' element={<Item />} />
+          <Route path='/search' element={<SearchResults />} />
           <Route path='/cart' element={<Cart />} />
           <Route path='/logout' element={<Logout />} />
           <Route path='*' element= {<NotFound />} />

@@ -91,6 +91,13 @@
   background-color: #ddddddc2 !important;
 }
 
+.search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
 .search-btn {
   color: #ddddddc2 !important;
 }
@@ -138,6 +145,14 @@
     border: 1px solid #eee;
 }
 
+@media (max-width: 991px) {
+  .search-dropdown {
+    width: min(92vw, 680px) !important;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 .result-item:hover {
     background-color: #f8f9fa;
     transition: 0.3s;
@@ -164,11 +179,8 @@
 }
 
 @media (max-width: 500px) {
-  .searchIcon {
-    display: none !important;
-  }
   .search-container {
-    max-width: 100px !important;
+    max-width: 140px !important;
     z-index: 1000;
   }
 }

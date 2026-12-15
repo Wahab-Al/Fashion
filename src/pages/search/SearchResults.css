@@ -1,0 +1,39 @@
+.search-results-page {
+  min-height: 60vh;
+  margin-top: 160px;
+}
+
+.search-result-card {
+  border-color: #dedede;
+  overflow: hidden;
+}
+
+.search-result-image {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  background-color: #f7f7f7;
+}
+
+.search-result-image .card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.search-result-card .card-body {
+  flex: 1;
+}
+
+@media (max-width: 767px) {
+  .search-result-image {
+    height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-result-image {
+    height: 150px;
+  }
+}
