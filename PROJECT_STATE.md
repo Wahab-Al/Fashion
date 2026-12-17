@@ -23,7 +23,7 @@
 - Search uses `GET /api/products?search=<query>`; the API matches product name, description, or slug and returns `{ data: [...] }`.
 - Product detail uses `GET /api/products/slug/:slug`.
 - The storefront defaults to `http://localhost:5000/api`. Set `VITE_API_URL` to override it.
-- The API requires MySQL settings in `../Fashion-API/.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). No local `.env` was present during this task.
+- The API reads MySQL settings from the ignored `../Fashion-API/.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). Its contents were not inspected or committed.
 
 ## Populate and run locally
 
@@ -32,7 +32,7 @@
 3. Start the API with `npm run dev` (port 5000 by default).
 4. Start the storefront with `npm run dev` (Vite port 5173, allowed by the API's current CORS configuration).
 
-The seed was **not run** in this environment because the local API was not listening on port 5000 and no local API database configuration was available. Frontend production build and API TypeScript checks passed; this does not replace an end-to-end check against a running database.
+The seed was **not run** in this environment: the API was not listening on port 5000, and no MySQL listener was available on local port 3306. The configured database target was not inspected, so the script was not run against an unknown database. Frontend production build and API TypeScript checks passed; this does not replace an end-to-end check against a running database.
 
 ## Existing workspace notes
 
