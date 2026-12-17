@@ -21,6 +21,7 @@ import { Route, Routes } from 'react-router'
 import React, { Suspense, lazy } from 'react';
 import ScrollToTop from './components/ui/ScrollToTop'
 import Logout from './pages/logout/logout'
+import { ProductsProvider } from './context/ProductsContext'
 
 
 const Register = lazy(() => import('./pages/register/register'));
@@ -36,47 +37,49 @@ const SearchResults = lazy(() => import('./pages/search/SearchResults'))
 function App() {
   
   return (
-    <>
-      <NavBar />
-      <ScrollToTop />
-      <Suspense fallback={
-        <div className="loading-container">
-          <div className="spinner-border custom-spinner" role="status">
-            <span className="visually-hidden">Loading...</span>
+    <ProductsProvider>
+      <>
+        <NavBar />
+        <ScrollToTop />
+        <Suspense fallback={
+          <div className="loading-container">
+            <div className="spinner-border custom-spinner" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <h5 className="mt-3 fw-light text-secondary">Getting ready...</h5>
           </div>
-          <h5 className="mt-3 fw-light text-secondary">Getting ready...</h5>
-        </div>
-      }>
-        <Routes>
-          <Route path='/' element={
-            <>
-              <MainI />
-              <Hero />
-              <QuickView />
-              <Grid />
-              <CarouselCards />
-              <MensDiscountBanner />
-              <Promo />
-              <WomenDiscountBanner />
-              <Premium />
-              <Customer />
-              <WhyFashion />
-              <Sub />
-            </>
-          }/>
-          <Route path='/register' element={ <Register /> } />
-          <Route path='/login' element={ <Login />}/>
-          <Route path='/contact' element={<Contact />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/item/:slug' element={<Item />} />
-          <Route path='/search' element={<SearchResults />} />
-          <Route path='/cart' element={<Cart />} />
-          <Route path='/logout' element={<Logout />} />
-          <Route path='*' element= {<NotFound />} />
-        </Routes>
-        <Footer />
-      </Suspense>
-    </>
+        }>
+          <Routes>
+            <Route path='/' element={
+              <>
+                <MainI />
+                <Hero />
+                <QuickView />
+                <Grid />
+                <CarouselCards />
+                <MensDiscountBanner />
+                <Promo />
+                <WomenDiscountBanner />
+                <Premium />
+                <Customer />
+                <WhyFashion />
+                <Sub />
+              </>
+            }/>
+            <Route path='/register' element={ <Register /> } />
+            <Route path='/login' element={ <Login />}/>
+            <Route path='/contact' element={<Contact />} />
+            <Route path='/about' element={<About />} />
+            <Route path='/item/:slug' element={<Item />} />
+            <Route path='/search' element={<SearchResults />} />
+            <Route path='/cart' element={<Cart />} />
+            <Route path='/logout' element={<Logout />} />
+            <Route path='*' element= {<NotFound />} />
+          </Routes>
+          <Footer />
+        </Suspense>
+      </>
+    </ProductsProvider>
   )
 }
 

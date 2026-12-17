@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router'
 import { useEffect, useState } from 'react'
 import NavbarBackground from '../../components/layout/navbar/navbarBackground/NavbarBackground'
 import navBack from '../../assets/img/kidsFashion.jpg'
-import { searchProducts } from '../../apis/productApi'
+import { getProductRecords, searchProducts } from '../../apis/productApi'
 import Product from '../../models/Product'
 import './SearchResults.css'
 
@@ -27,16 +27,7 @@ export default function SearchResults() {
 
         searchProducts(query, { signal: controller.signal })
             .then(({ data }) => {
-                const products = Array.isArray(data)
-                    ? data
-                    : [
-                        data?.products,
-                        data?.results,
-                        data?.data?.products,
-                        data?.data?.results,
-                        data?.data
-                    ].find(Array.isArray) ?? []
-                const normalizedProducts = products
+                const normalizedProducts = getProductRecords(data)
                     .map((product, index) => Product.fromApi(product, index))
                     .filter((product) => product.matches(query))
 

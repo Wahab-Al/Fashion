@@ -1,10 +1,11 @@
-import { products } from '../carouselCards/CarouselCards'
 import './QuickView.css';
 import { Link } from 'react-router-dom'
 import Swal from 'sweetalert2'
+import { useProducts } from '../../../context/ProductsContext'
 
 
 export default function QuickView() {
+  const { products, isLoading, error } = useProducts()
   const items = products.slice(8, 16)
 
   const addToCart = (product) => {
@@ -50,7 +51,11 @@ export default function QuickView() {
         </section>
         <div className="trending-Items-bg">
           <section className="w-100 d-flex flex-wrap justify-content-center align-items-center gap-2">
-            {items.map((product) => (
+            {isLoading ? (
+              <p role="status">Loading products...</p>
+            ) : error ? (
+              <p role="alert">{error}</p>
+            ) : items.map((product) => (
               <div key={product.id} className="card item-card position-relative shadow border-0 m-xl-3" style={{ width: "18rem" }}>
                 <img src={product.main} alt={product.title} className="card-img-top" />
                 <div className="card-body">

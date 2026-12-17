@@ -6,13 +6,14 @@ import fingerIcon from '../../../assets/img/icons-finger.png'
 import userIcon from '../../../assets/img/icon-user.png'
 import { Link, useNavigate } from 'react-router'
 import { useState, useEffect } from 'react'
-import { products } from '../../ui/carouselCards/CarouselCards'
 import { useAuth } from '../../../context/AuthContext'
+import { useProducts } from '../../../context/ProductsContext'
 import { userLogout } from '../../../apis/authentication/authApi'
 import Swal from 'sweetalert2'
 
 export default function NavBar() {
     const { user, logout } = useAuth()
+    const { products } = useProducts()
     const navigate = useNavigate()
     const [cartCount, setCartCount] = useState(0)
     const [searchTerm, setSearchTerm] = useState('')
@@ -28,6 +29,16 @@ export default function NavBar() {
         window.addEventListener('cartUpdated', updateCart)
         return () => window.removeEventListener('cartUpdated', updateCart)
     }, [])
+
+    useEffect(() => {
+        const query = searchTerm.trim()
+        if (!query) {
+            setFilteredProducts([])
+            return
+        }
+
+        setFilteredProducts(products.filter(product => product.matches(query)).slice(0, 8))
+    }, [searchTerm, products])
 
     const handleLogout = async () => {
         try {
@@ -47,16 +58,7 @@ export default function NavBar() {
     }
 
     const handleSearch = (e) => {
-        const value = e.target.value
-        setSearchTerm(value)
-        if (value.trim() === '') {
-            setFilteredProducts([])
-        } else {
-            const results = products.filter(product =>
-                product.title.toLowerCase().includes(value.toLowerCase())
-            )
-            setFilteredProducts(results)
-        }
+        setSearchTerm(e.target.value)
     }
 
     const submitSearch = (event) => {
