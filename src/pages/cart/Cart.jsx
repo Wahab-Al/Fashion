@@ -11,8 +11,9 @@ import CheckoutForm from '../../components/ui/payment/CheckoutForm.jsx'
 //#endregion
 
 
-//initialize Stripe
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
+// Stripe Elements requires a public key; keep checkout usable only when configured.
+const stripePublishableKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY?.trim()
+const stripePromise = stripePublishableKey ? loadStripe(stripePublishableKey) : null
 
 const Cart = () => {
   // Read initial state from localStorage 
@@ -119,14 +120,26 @@ const Cart = () => {
                 </button>
               ) : (
                 //Wrap the form with Elements provider
-                <Elements stripe={stripePromise}>
-                  <CheckoutForm 
-                    totalAmount={subtotal} 
-                    cartItems={cartItems}
-                    onSuccess={handlePaymentSuccess}
-                    onCancel={() => setShowCheckout(false)}
-                  />
-                </Elements>
+                stripePromise ? (
+                  <Elements stripe={stripePromise}>
+                    <CheckoutForm 
+                      totalAmount={subtotal} 
+                      cartItems={cartItems}
+                      onSuccess={handlePaymentSuccess}
+                      onCancel={() => setShowCheckout(false)}
+                    />
+                  </Elements>
+                ) : (
+                  <div className="p-3 bg-white rounded shadow" role="alert">
+                    <h5 className="mb-2 fw-bold">Card payments are not configured</h5>
+                    <p className="mb-3 text-muted">
+                      Add your Stripe publishable key as <code>VITE_STRIPE_PUBLISHABLE_KEY</code> in the storefront `.env`, then restart Vite.
+                    </p>
+                    <button type="button" onClick={() => setShowCheckout(false)} className="btn btn-light border">
+                      Back to cart
+                    </button>
+                  </div>
+                )
               )}
             </div>
           </div>
