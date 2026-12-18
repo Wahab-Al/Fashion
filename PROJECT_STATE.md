@@ -23,16 +23,17 @@
 - Search uses `GET /api/products?search=<query>`; the API matches product name, description, or slug and returns `{ data: [...] }`.
 - Product detail uses `GET /api/products/slug/:slug`.
 - The storefront defaults to `http://localhost:5000/api`. Set `VITE_API_URL` to override it.
-- The API reads MySQL settings from the ignored `../Fashion-API/.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). Its contents were not inspected or committed.
+- The API reads MySQL settings from the ignored `../Fashion-API/.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). Local development uses a Docker-managed MySQL instance.
 
 ## Populate and run locally
 
-1. Start MySQL and configure `../Fashion-API/.env`.
-2. From `../Fashion-API`, run `npm run seed:products`; the script runs the schema migrations and then seeds the catalog transactionally. It is safe to rerun by product slug.
-3. Start the API with `npm run dev` (port 5000 by default).
-4. Start the storefront with `npm run dev` (Vite port 5173, allowed by the API's current CORS configuration).
+1. From `../Fashion-API`, run `docker compose up -d mysql`; Compose creates the local database and app user using `.env`.
+2. Wait until `docker compose ps` reports MySQL `healthy`.
+3. Run `npm run seed:products`; the script runs migrations and transactionally seeds all 16 products, and is safe to rerun by slug.
+4. Start the API with `npm run dev` (port 5000 by default).
+5. Start the storefront with `npm run dev` (Vite tries port 5173 and may select 5174 if 5173 is occupied; local development origins are allowed by API CORS).
 
-The product photos and seed definitions are in `Fashion-API`; database rows are only created when the seed script is run. The seed was **not run** because the ignored API `.env` currently contains the placeholder database name `YOUR_DATABASE_NAME`. Frontend production build and API TypeScript checks passed; this does not replace an end-to-end check against a configured database.
+The Docker MySQL container is currently healthy and the local database contains all 16 seeded products. `GET /api/products` returns 16 products and the product image route returns HTTP 200. The Express 5/XSS middleware compatibility, Vite development CORS, and canceled Axios request handling were fixed after reproducing the storefront loading error. Frontend production build and API TypeScript checks pass.
 
 ## Existing workspace notes
 

@@ -25,9 +25,18 @@ axiosInstance.interceptors.request.use((config)=>{
 // Response interceptor, handle 401 globally
 axiosInstance.interceptors.response.use((response)=> response,
   (error)=>{
-    if(error.response?.status === 401){
+    // React StrictMode intentionally aborts the first effect request in development.
+    // Preserve Axios cancellation errors so callers can ignore them correctly.
+    if (axios.isCancel(error) || error.code === 'ERR_CANCELED') {
+      return Promise.reject(error)
+    }
+
+    const requestHadToken = Boolean(error.config?.headers?.Authorization)
+    const isAuthenticationPage = ['/login', '/register'].includes(window.location.pathname)
+
+    if(error.response?.status === 401 && requestHadToken){
       document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/'
-      window.location.href = '/login'
+      if (!isAuthenticationPage) window.location.href = '/login'
     }
     if(!error.response){
       console.error('Network error, no response from server')

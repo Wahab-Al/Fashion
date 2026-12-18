@@ -15,6 +15,7 @@ export function ProductsProvider({ children }) {
     getProducts({ signal: controller.signal })
       .then(({ data }) => {
         setProducts(getProductRecords(data).map((product, index) => Product.fromApi(product, index)))
+        setError('')
       })
       .catch((requestError) => {
         if (requestError.name !== 'CanceledError' && requestError.name !== 'AbortError') {
