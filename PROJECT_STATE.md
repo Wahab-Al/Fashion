@@ -15,7 +15,7 @@
 - `../Fashion-API/src/scripts/seedProducts.ts` inserts or updates products by slug and ensures the Clothing, Footwear, and Accessories categories exist.
 - The API model fields are populated from the old catalog: `title → name`, `oldPrice → old_price`, `main → img_url`, and the three gallery images are JSON-encoded in `sub_img_url`.
 - Demo inventory is set to **10 units per product**. These are placeholders and must be replaced with verified inventory before production use.
-- Product images are copied to `Fashion/public/products/`; the database stores stable storefront paths such as `/products/style1.jpg` instead of Vite-generated hashes.
+- Product photos are stored in `Fashion-API/public/products/` and served by the API at `/products/<filename>`; the database stores stable paths such as `/products/style1.jpg`.
 - Home carousel, trending cards, navbar suggestions, search results, and product detail pages now consume API-backed products. Cart contents remain in local storage.
 
 ## API and storefront requirements
@@ -32,7 +32,7 @@
 3. Start the API with `npm run dev` (port 5000 by default).
 4. Start the storefront with `npm run dev` (Vite port 5173, allowed by the API's current CORS configuration).
 
-The seed was **not run** in this environment: the API was not listening on port 5000, and no MySQL listener was available on local port 3306. The configured database target was not inspected, so the script was not run against an unknown database. Frontend production build and API TypeScript checks passed; this does not replace an end-to-end check against a running database.
+The product photos and seed definitions are in `Fashion-API`; database rows are only created when the seed script is run. The seed was **not run** because the ignored API `.env` currently contains the placeholder database name `YOUR_DATABASE_NAME`. Frontend production build and API TypeScript checks passed; this does not replace an end-to-end check against a configured database.
 
 ## Existing workspace notes
 

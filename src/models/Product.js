@@ -1,6 +1,18 @@
+const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const apiOrigin = new URL(
+  configuredApiUrl,
+  globalThis.location?.origin ?? 'http://localhost'
+).origin
+
 const normalizeImage = (image) => {
-  if (typeof image === 'string') return image
-  return image?.url ?? image?.src ?? image?.secure_url ?? ''
+  const source = typeof image === 'string'
+    ? image
+    : image?.url ?? image?.src ?? image?.secure_url ?? ''
+
+  // Product media is hosted by Fashion-API, not by the Vite storefront.
+  return source.startsWith('/') && !source.startsWith('//')
+    ? `${apiOrigin}${source}`
+    : source
 }
 
 const parseImageList = (value) => {
