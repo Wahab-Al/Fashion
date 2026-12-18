@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import { CardElement, useStripe, useElements } from '@stripe/react-stripe-js'
-import axios from 'axios'
 import Swal from 'sweetalert2'
 import { useNavigate } from 'react-router';
+import axiosInstance from '../../../apis/axiosInstance'
 
 const CheckoutForm = ({ totalAmount, cartItems, onSuccess, onCancel }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false)
+  const [paymentDetails, setPaymentDetails] = useState(null)
+  const [authoritativeTotal, setAuthoritativeTotal] = useState(totalAmount)
   const navigate = useNavigate()
 
   const handleSubmit = async (event) => {
@@ -18,16 +20,24 @@ const CheckoutForm = ({ totalAmount, cartItems, onSuccess, onCancel }) => {
     setIsProcessing(true);
 
     try {
-      //Call backend to create a PaymentIntent
-      const { data } = await axios.post('https://fashion-server-production.up.railway.app/api/payment/create-payment-intent', {
-        amount: totalAmount,
-        items: cartItems,
-      });
-
-      const clientSecret = data.clientSecret;
+      // The API owns order pricing and contacts the payment gateway over gRPC.
+      // Reuse the same intent after a card-entry failure to avoid duplicate orders.
+      let intent = paymentDetails
+      if (!intent) {
+        const { data } = await axiosInstance.post('/orders', {
+          items: cartItems.map(item => ({
+            product_id: Number(item.id),
+            quantity: Number(item.quantity),
+          })),
+        })
+        intent = data.data.payment
+        if (!intent?.clientSecret) throw new Error('The payment service did not return a client secret.')
+        setPaymentDetails(intent)
+        setAuthoritativeTotal(Number(data.data.order.total_price))
+      }
 
       //Confirm the payment on the client side
-      const result = await stripe.confirmCardPayment(clientSecret, {
+      const result = await stripe.confirmCardPayment(intent.clientSecret, {
         payment_method: {
           card: elements.getElement(CardElement),
         },
@@ -61,7 +71,8 @@ const CheckoutForm = ({ totalAmount, cartItems, onSuccess, onCancel }) => {
 }
       }
     } catch (error) {
-      Swal.fire('Error', 'Something went wrong with the server', 'error');
+      const message = error.response?.data?.error ?? error.message ?? 'Something went wrong with the server.'
+      Swal.fire('Payment could not be started', message, 'error');
     } finally {
       setIsProcessing(false);
     }
@@ -89,7 +100,7 @@ const CheckoutForm = ({ totalAmount, cartItems, onSuccess, onCancel }) => {
           className="btn btn-orange w-100 text-white fw-bold"
           style={{backgroundColor: '#ff7b00'}}
         >
-          {isProcessing ? 'Processing...' : `Pay ${totalAmount}€`}
+          {isProcessing ? 'Processing...' : `Pay ${authoritativeTotal}€`}
         </button>
         <button type="button" onClick={onCancel} className="btn btn-light border">Cancel</button>
       </div>
