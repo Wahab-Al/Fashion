@@ -1,6 +1,6 @@
 ![Fashion Flow Typing](https://readme-typing-svg.demolab.com?font=Dancing+Script&weight=700&size=25&pause=1000&color=FF006E&width=435&lines=Fashion+Server+v1.0;Elevating+Digital+Style;Smart+Clothing+Management;Designed+for+the+Modern+Trend)
 
-# Fashion - Modern E-Commerce Storefront: (⚠️WIP: Developing & Expanding LOCALLY⚠️)
+# Fashion - Modern E-Commerce Storefront:
 A frontend e-commerce storefront for fashion retail, built as a single-page application with React 19 and Vite.
 
 #### [🌐Explore Live Site](https://fashion-storefront.netlify.app/)
