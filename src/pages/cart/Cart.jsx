@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import Swal from 'sweetalert2'
+import { useAuth } from '../../context/AuthContext'
 import cartImgBack from '../../assets/img/cart.jpg'
 import NavbarBackground from '../../components/layout/navbar/navbarBackground/NavbarBackground'
 import './cart.css';
@@ -16,6 +18,9 @@ const stripePublishableKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY?.trim()
 const stripePromise = stripePublishableKey ? loadStripe(stripePublishableKey) : null
 
 const Cart = () => {
+  const navigate = useNavigate()
+  const { user } = useAuth()
+
   // Read initial state from localStorage 
   const [cartItems, setCartItems] = useState(() => {
     return JSON.parse(localStorage.getItem('cart')) || []
@@ -26,6 +31,32 @@ const Cart = () => {
   const handlePaymentSuccess = () => {
     setCartItems([])
     setShowCheckout(false)
+  }
+
+  const handleProceedToCheckout = async () => {
+    if (!user) {
+      const choice = await Swal.fire({
+        title: 'Sign in to continue',
+        text: 'Please sign in or create an account before checkout.',
+        icon: 'info',
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: 'Sign In',
+        denyButtonText: 'Sign Up',
+        cancelButtonText: 'Not now',
+        confirmButtonColor: '#ff7b00',
+        denyButtonColor: '#212529',
+      })
+
+      if (choice.isConfirmed) {
+        navigate('/login', { state: { from: '/cart' } })
+      } else if (choice.isDenied) {
+        navigate('/register', { state: { from: '/cart' } })
+      }
+      return
+    }
+
+    setShowCheckout(true)
   }
 
   useEffect(() => {
@@ -112,7 +143,7 @@ const Cart = () => {
               {/** Show Checkout button OR Stripe Elements */}
               {!showCheckout ? (
                 <button 
-                  onClick={() => setShowCheckout(true)}
+                  onClick={handleProceedToCheckout}
                   className="btn w-100 rounded-pill py-3 fw-bold text-white shadow-sm border-0" 
                   style={{backgroundColor: '#ff7b00'}}
                 >

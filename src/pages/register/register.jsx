@@ -1,7 +1,7 @@
 import NavbarBackground from '../../components/layout/navbar/navbarBackground/NavbarBackground'
 import './register.css'
 import navBack from '../../assets/img/kids1.jpg'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { useState } from 'react'
 import { userRegister } from '../../apis/authentication/authApi'
 import Swal from 'sweetalert2'
@@ -18,6 +18,8 @@ export default function Register(){
     })
 
     const navigate = useNavigate()
+    const location = useLocation()
+    const from = location.state?.from || '/'
 
     const { login } = useAuth()
 
@@ -37,7 +39,7 @@ export default function Register(){
                 timer: 2000,
                 showConfirmButton: false
             })
-            navigate('/')
+            navigate(from)
         } catch (error) {
             setError(error.response?.data?.error || `Registration failed. Please try again`)
         }
