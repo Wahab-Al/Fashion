@@ -1,4 +1,4 @@
-import './footer.css'
+import './Footer.css'
 import { Link } from 'react-router-dom'
 import { NAV_LINKS } from '@/data/siteContent'
 import Logo from '@/components/ui/Logo'
