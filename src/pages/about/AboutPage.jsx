@@ -1,4 +1,4 @@
-import './about.css'
+import './About.css'
 import headerImg from '@/assets/img/misc/team-header.jpg'
 import { aboutFeatures, aboutOffers, teamMembers } from '@/data/siteContent'
 import PageHeader from '@/components/ui/PageHeader'
