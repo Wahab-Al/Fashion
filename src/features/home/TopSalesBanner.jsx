@@ -1,6 +1,6 @@
 import './top-sales-banner.css'
-import lineLeft from '@/assets/img/categories/line-left.svg'
-import lineRight from '@/assets/img/categories/line-right.svg'
+import lineLeft from '@/assets/img/Categories/line-left.svg'
+import lineRight from '@/assets/img/Categories/line-right.svg'
 
 export default function TopSalesBanner() {
   return (
