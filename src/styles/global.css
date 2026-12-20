@@ -1,0 +1,65 @@
+/* Design tokens + the few global rules the app actually needs.
+   Per-section styling stays co-located with its component (see pages/features). */
+:root {
+  --brand: #ff7b00;
+  --brand-dark: #f57c00;
+  --ink: #232020;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: 100%;
+  font-family: 'Righteous', sans-serif;
+}
+
+/* Brand helpers - replaces the inline style={{ backgroundColor: '#ff7b00' }}
+   that was copy-pasted across a dozen components. */
+.text-brand {
+  color: var(--brand) !important;
+}
+
+.btn-brand {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #fff !important;
+}
+
+.btn-brand:hover {
+  filter: brightness(1.08);
+}
+
+/* Route-level loading screen (was App.css) */
+.page-loader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #171c20;
+}
+
+.page-loader .custom-spinner {
+  width: 4rem;
+  height: 4rem;
+  border-width: 0.35em;
+  color: var(--brand);
+}
+
+.page-loader h5 {
+  animation: loader-fade 1.5s infinite alternate;
+}
+
+@keyframes loader-fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
