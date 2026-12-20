@@ -4,6 +4,19 @@ React 19 + Vite storefront for the Fashion-API. Behaviour, routes, API
 contract and visuals are unchanged from the original spaghetti version -
 only the structure was rebuilt.
 
+
+![Fashion Flow Typing](https://readme-typing-svg.demolab.com?font=Dancing+Script&weight=700&size=25&pause=1000&color=FF006E&width=435&lines=Fashion+Server+v1.0;Elevating+Digital+Style;Smart+Clothing+Management;Designed+for+the+Modern+Trend)
+
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?logo=bootstrap&logoColor=white)](https://getbootstrap.com)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![SweetAlert2](https://img.shields.io/badge/SweetAlert2-JS%20popup%20library-purple?style=flat-square)](https://sweetalert2.github.io/)
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232088FF.svg?style=flat-square&logo=githubactions&logoColor=white)
+
+
 > Scope note: this repo is the **frontend only**. `Fashion-API` and
 > `Fashion-Payment-Gateway` were already layered (controllers/services/
 > routes, gRPC) and are untouched.
