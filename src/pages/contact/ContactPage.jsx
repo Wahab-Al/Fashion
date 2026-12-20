@@ -1,4 +1,4 @@
-import './contact.css'
+import './Contact.css'
 import { useState } from 'react'
 import headerImg from '@/assets/img/misc/contact-header.jpg'
 import { notifyDone } from '@/lib/notify'
