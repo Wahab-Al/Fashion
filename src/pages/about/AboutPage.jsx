@@ -1,5 +1,5 @@
 import './About.css'
-import headerImg from '@/assets/img/misc/team-header.jpg'
+import headerImg from '@/assets/img/misc/team-header.webp'
 import { aboutFeatures, aboutOffers, teamMembers } from '@/data/siteContent'
 import PageHeader from '@/components/ui/PageHeader'
 import Seo from '@/components/ui/Seo'

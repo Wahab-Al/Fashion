@@ -1,7 +1,7 @@
 import './item.css'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import headerImg from '@/assets/img/misc/page-header.jpg'
+import headerImg from '@/assets/img/misc/page-header.webp'
 import { fetchProductBySlug } from '@/services/productService'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { formatPrice } from '@/lib/format'

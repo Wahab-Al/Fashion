@@ -1,6 +1,6 @@
 import './newsletter.css'
 import { useState } from 'react'
-import subscriptionImg from '@/assets/img/misc/subscription.jpg'
+import subscriptionImg from '@/assets/img/misc/subscription.webp'
 import { notifyDone } from '@/lib/notify'
 
 export default function Newsletter() {

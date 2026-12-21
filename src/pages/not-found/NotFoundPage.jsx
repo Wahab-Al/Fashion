@@ -1,6 +1,6 @@
 import './not-found.css'
 import { Link } from 'react-router-dom'
-import headerImg from '@/assets/img/misc/error-bg.jpg'
+import headerImg from '@/assets/img/misc/error-bg.webp'
 import PageHeader from '@/components/ui/PageHeader'
 import Seo from '@/components/ui/Seo'
 

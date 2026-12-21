@@ -1,6 +1,6 @@
 import './search-results.css'
 import { useSearchParams } from 'react-router-dom'
-import headerImg from '@/assets/img/misc/page-header.jpg'
+import headerImg from '@/assets/img/misc/page-header.webp'
 import { searchProducts } from '@/services/productService'
 import { productMatches } from '@/domain/product'
 import { useAsyncData } from '@/hooks/useAsyncData'

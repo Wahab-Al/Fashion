@@ -1,6 +1,6 @@
 import './Contact.css'
 import { useState } from 'react'
-import headerImg from '@/assets/img/misc/contact-header.jpg'
+import headerImg from '@/assets/img/misc/contact-header.webp'
 import { notifyDone } from '@/lib/notify'
 import PageHeader from '@/components/ui/PageHeader'
 import Seo from '@/components/ui/Seo'

@@ -1,5 +1,5 @@
 import './auth.css'
-import headerImg from '@/assets/img/auth/register-header.jpg'
+import headerImg from '@/assets/img/auth/register-header.webp'
 import PageHeader from '@/components/ui/PageHeader'
 import Seo from '@/components/ui/Seo'
 import AuthForm from './AuthForm'
